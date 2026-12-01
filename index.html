@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Highlighter: Notes &amp; MD — Safari Highlighter, Margin Notes &amp; Obsidian Markdown</title>
+  <meta name="description" content="Highlight web text in 5 colors, attach sticky margin notes that re-apply on revisit, and export to Obsidian Markdown or JSON in Safari on Mac, iPhone, and iPad." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/web-highlighter-site/" />
+  <meta property="og:title" content="Web Highlighter: Notes &amp; MD for Safari" />
+  <meta property="og:description" content="Persistent 5-color web highlighting, sticky margin notes, W3C TextQuoteSelector re-apply, and 1-click Obsidian Markdown export in Safari." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geometry-dash-4all.github.io/web-highlighter-site/" />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/web-highlighter-site/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Web Highlighter: Notes &amp; MD for Safari" />
+  <meta name="twitter:image" content="https://geometry-dash-4all.github.io/web-highlighter-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Web Highlighter: Notes & MD",
+    "operatingSystem": "macOS, iOS, iPadOS",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://geometry-dash-4all.github.io/web-highlighter-site/",
+    "image": "https://geometry-dash-4all.github.io/web-highlighter-site/og-image.png",
+    "description": "100% on-device Safari Web Extension and native Research Notebook Companion App for 5-color persistent web highlighting, sticky margin notes, and Obsidian Markdown or JSON export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do highlights stay attached when I reload or revisit a webpage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Web Highlighter serializes each selection with a W3C TextQuoteSelector (exact text, surrounding prefix/suffix context, and CSS path fallback) so highlights accurately re-apply across page reloads and revisits even when dynamic ads or layout containers shift."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What formats can I export my highlights and margin notes to?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can copy or download clean Obsidian-ready Markdown with optional YAML frontmatter (title, url, tags, captured_at), color tag labels, blockquotes, and indented Note commentary, or export/import full JSON library backups."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Web Highlighter upload my reading history or highlights to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All highlighting, margin notes, library search, and Markdown exports run 100% on-device in Safari and the native SwiftUI Research Notebook app with Data Not Collected privacy."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="index.html">
+        <img src="icon.png" alt="Web Highlighter icon" />
+        <span>Web Highlighter</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#live-demo">Live Demo</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">v1.0.0 • Safari Web Extension • Mac, iPhone &amp; iPad</div>
+      <h1>Highlight the Web, Attach Margin Notes &amp; Export to Obsidian Markdown</h1>
+      <p class="lead">
+        Mark passages across any webpage in 5 crisp colors, capture sticky margin commentary that automatically re-applies when you revisit, and export clean YAML Markdown or JSON backups — 100% on-device in Safari.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="support.html#install">Set Up in Safari</a>
+        <a class="btn secondary" href="#live-demo">Try Live Highlighter &amp; Markdown Demo</a>
+      </div>
+      <div class="trust-bar">
+        <span>✓ 5-Color Persistent Highlights</span>
+        <span>✓ Obsidian YAML Markdown</span>
+        <span>✓ 100% On-Device • Data Not Collected</span>
+        <span>✓ 8 Languages Localized</span>
+      </div>
+    </section>
+
+    <section class="showcase-grid" aria-label="App and Extension Screenshots">
+      <figure class="card showcase-figure">
+        <img src="assets/preview-1.jpg" alt="Web Highlighter Page tab showing 5-color marker picker and current page highlights" loading="lazy" />
+        <figcaption>5-Color Marker Picker, Sticky Margin Notes &amp; Persistent Re-Apply on Revisit</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-2.jpg" alt="Web Highlighter Dark Mode Library and Obsidian Markdown Export tab" loading="lazy" />
+        <figcaption>Searchable Multi-Site Library &amp; 1-Click Obsidian YAML Markdown Export</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-3.jpg" alt="Web Highlighter Native SwiftUI Research Notebook App on iPad and iPhone" loading="lazy" />
+        <figcaption>Native SwiftUI Research Notebook &amp; Offline Sandbox for Mac, iPhone &amp; iPad</figcaption>
+      </figure>
+    </section>
+
+    <div id="features" class="section-head">
+      <h2>Six Research Superpowers Built Natively for Safari</h2>
+      <p>Fast, persistent web annotation and clean Markdown note synthesis crafted specifically for macOS, iOS, and iPadOS Safari.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-icon">🖍</div>
+        <h3>5-Color Floating Marker Bar</h3>
+        <p>Select any text to summon a crisp Shadow DOM mini bar with <strong>Yellow</strong>, <strong>Mint</strong>, <strong>Sky</strong>, <strong>Lavender</strong>, and <strong>Coral</strong> markers plus instant <code>+ Note</code>.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⚓</div>
+        <h3>W3C <code>TextQuoteSelector</code> Re-Apply</h3>
+        <p>Anchors quotes with prefix/suffix context and CSS path fallback across multi-node DOM spans so highlights reliably restore on every page revisit.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">✎</div>
+        <h3>Sticky Margin Notes</h3>
+        <p>Click any highlight to edit margin commentary, switch colors, copy a formatted Markdown citation link, or remove the highlight cleanly.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⌕</div>
+        <h3>Searchable All-Sites Library</h3>
+        <p>Filter saved quotes across every article by color tag or search keywords, jump straight back to the page, or copy citations in one tap.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">❖</div>
+        <h3>Obsidian Markdown &amp; JSON</h3>
+        <p>Export structured notes with YAML frontmatter (<code>title</code>, <code>url</code>, <code>tags</code>, <code>captured_at</code>), blockquotes, and indented <code>Note:</code> bullets—plus JSON backup/restore.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▤</div>
+        <h3>Native Research Notebook App</h3>
+        <p>Includes the universal SwiftUI Companion App with pre-seeded research articles, an offline WYSIWYG highlighter sandbox, and native <code>.md</code> / <code>.json</code> export.</p>
+      </article>
+    </section>
+
+    <section id="live-demo" class="tool-box">
+      <div class="tool-head">
+        <div>
+          <h2>Interactive Web Article Highlighter &amp; Obsidian Markdown Generator</h2>
+          <p style="margin:0;color:var(--muted);">Highlight text in the sample article below (select any phrase or tap a quick-clip button), attach a margin note, and watch Obsidian Markdown generate live.</p>
+        </div>
+        <a class="btn secondary sm" href="support.html#install">Safari Setup Guide →</a>
+      </div>
+
+      <div class="tool-split">
+        <!-- Left Panel: Interactive Article Highlighter -->
+        <div class="tool-panel">
+          <h3>1. Sample Research Article (Select Text or Quick-Clip)</h3>
+          <div class="demo-controls">
+            <div class="swatch-group" id="demoSwatches" aria-label="Choose marker color">
+              <button type="button" class="demo-dot active" data-color="yellow" title="Yellow"></button>
+              <button type="button" class="demo-dot" data-color="mint" title="Mint"></button>
+              <button type="button" class="demo-dot" data-color="sky" title="Sky"></button>
+              <button type="button" class="demo-dot" data-color="lavender" title="Lavender"></button>
+              <button type="button" class="demo-dot" data-color="coral" title="Coral"></button>
+            </div>
+            <button type="button" class="btn primary sm" id="demoHighlightSelectionBtn">Highlight Selection</button>
+          </div>
+
+          <div class="tool-field">
+            <label for="demoNoteInput">Optional Margin Note</label>
+            <input type="text" id="demoNoteInput" placeholder="Add margin commentary for your highlight…" value="Great anchor pattern for persistent study notes." />
+          </div>
+
+          <article class="demo-article" id="demoArticle">
+            <p><strong>Why Persistent Web Highlighting Matters:</strong> Active reading turns passive browsing into durable synthesis when you mark key claims directly in the margin.</p>
+            <p>With W3C TextQuoteSelector anchoring, each highlight stores exact quote context plus surrounding prefix and suffix characters so it re-applies cleanly even after dynamic page updates.</p>
+            <p>Pairing color-coded highlights with concise margin notes lets researchers export structured study summaries directly into Obsidian Markdown vaults.</p>
+          </article>
+
+          <div class="preset-row">
+            <button type="button" class="chip-btn" id="demoClipThesis">+ Clip Claim (Yellow)</button>
+            <button type="button" class="chip-btn" id="demoClipAnchor">+ Clip Anchor (Sky)</button>
+            <button type="button" class="chip-btn" id="demoClearBtn">Reset Demo</button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Live Obsidian Markdown Output -->
+        <div class="tool-panel">
+          <h3>2. Live Obsidian Markdown Study Notes Output</h3>
+          <div class="demo-controls">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <label class="toggle-inline">
+                <input type="checkbox" id="demoFrontmatterToggle" checked />
+                <span>YAML Frontmatter</span>
+              </label>
+              <label class="toggle-inline">
+                <input type="checkbox" id="demoColorTagsToggle" checked />
+                <span>Color Tags</span>
+              </label>
+            </div>
+            <button type="button" class="btn secondary sm" id="demoCopyMdBtn">Copy Markdown</button>
+          </div>
+
+          <pre class="md-output" id="demoMarkdownOut"></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="card">
+        <h3>Does Web Highlighter upload my notes or reading history?</h3>
+        <p>Never. Highlights, margin notes, library search, and Obsidian Markdown exports run 100% on-device with zero developer servers and Data Not Collected privacy.</p>
+      </div>
+      <div class="card">
+        <h3>Do highlights return when I reload or revisit a webpage?</h3>
+        <p>Yes. Each highlight uses a W3C <code>TextQuoteSelector</code> with prefix/suffix context and CSS path fallback to re-apply accurately across multi-node DOM spans on revisit.</p>
+      </div>
+      <div class="card">
+        <h3>Can I use keyboard shortcuts and right-click menus in Safari?</h3>
+        <p>Yes. Press <code>Option+Shift+H</code> to highlight the active selection, <code>Option+Shift+M</code> to copy page Markdown, or right-click any selection for instant Safari context actions.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/geometry-dash-4all/web-highlighter-site/issues/new" rel="noopener">Support Tracker</a>
+      </div>
+      <div>© 2026 Web Highlighter: Notes &amp; MD. 100% On-Device Safari Extension.</div>
+    </footer>
+  </div>
+
+  <script src="highlight-engine.js"></script>
+  <script>
+    (function () {
+      var Engine = window.HighlightEngine;
+      var articleEl = document.getElementById('demoArticle');
+      var mdOutEl = document.getElementById('demoMarkdownOut');
+      var noteInput = document.getElementById('demoNoteInput');
+      var fmToggle = document.getElementById('demoFrontmatterToggle');
+      var colorToggle = document.getElementById('demoColorTagsToggle');
+      var copyBtn = document.getElementById('demoCopyMdBtn');
+
+      var activeColor = 'yellow';
+      var demoHighlights = [];
+
+      function renderMarkdown() {
+        var entry = {
+          url: 'https://geometry-dash-4all.github.io/web-highlighter-site/#sample-article',
+          title: 'Persistent Web Highlighting Research Notes',
+          updatedAt: '2026-12-01T15:00:00Z',
+          highlights: demoHighlights,
+        };
+        mdOutEl.textContent = Engine.serializePageToMarkdown(entry, {
+          includeFrontmatter: fmToggle.checked,
+          includeColorTags: colorToggle.checked,
+        });
+      }
+
+      function addHighlightFromExact(exactText, colorId, noteText) {
+        var existing = demoHighlights.find(function (h) { return h.selector.exact === exactText; });
+        if (existing) {
+          existing.color = colorId;
+          if (noteText) existing.note = noteText;
+          Engine.updateMarkElementAttributes(document, existing);
+          renderMarkdown();
+          return;
+        }
+        var selector = { type: 'TextQuoteSelector', exact: exactText, prefix: '', suffix: '', startOffset: 0, endOffset: 0, cssPath: '' };
+        var range = Engine.resolveQuoteSelector(selector, articleEl);
+        if (!range) return;
+        var fullSel = Engine.createQuoteSelector(range, articleEl);
+        var item = {
+          id: Engine.generateId(),
+          color: colorId,
+          note: noteText || '',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          selector: fullSel || selector,
+        };
+        Engine.wrapRangeWithMark(document, range, item);
+        demoHighlights.push(item);
+        renderMarkdown();
+      }
+
+      document.querySelectorAll('#demoSwatches .demo-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          activeColor = dot.getAttribute('data-color') || 'yellow';
+          document.querySelectorAll('#demoSwatches .demo-dot').forEach(function (d) {
+            d.classList.toggle('active', d === dot);
+          });
+        });
+      });
+
+      document.getElementById('demoHighlightSelectionBtn').addEventListener('click', function () {
+        var sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+        var range = sel.getRangeAt(0);
+        if (!articleEl.contains(range.commonAncestorContainer)) return;
+        var selector = Engine.createQuoteSelector(range, articleEl);
+        if (!selector) return;
+        var item = {
+          id: Engine.generateId(),
+          color: activeColor,
+          note: (noteInput.value || '').trim(),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          selector: selector,
+        };
+        Engine.wrapRangeWithMark(document, range, item);
+        demoHighlights.push(item);
+        sel.removeAllRanges();
+        renderMarkdown();
+      });
+
+      document.getElementById('demoClipThesis').addEventListener('click', function () {
+        addHighlightFromExact(
+          'Active reading turns passive browsing into durable synthesis when you mark key claims directly in the margin.',
+          'yellow',
+          (noteInput.value || '').trim() || 'Key synthesis principle.'
+        );
+      });
+
+      document.getElementById('demoClipAnchor').addEventListener('click', function () {
+        addHighlightFromExact(
+          'each highlight stores exact quote context plus surrounding prefix and suffix characters so it re-applies cleanly',
+          'sky',
+          'W3C TextQuoteSelector context matching.'
+        );
+      });
+
+      document.getElementById('demoClearBtn').addEventListener('click', function () {
+        demoHighlights.forEach(function (h) { Engine.unwrapHighlight(document, h.id); });
+        demoHighlights = [];
+        renderMarkdown();
+      });
+
+      fmToggle.addEventListener('change', renderMarkdown);
+      colorToggle.addEventListener('change', renderMarkdown);
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mdOutEl.textContent).catch(function () {});
+        }
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = 'Copy Markdown'; }, 1200);
+      });
+
+      // Seed one crisp sample highlight on load
+      addHighlightFromExact(
+        'Active reading turns passive browsing into durable synthesis when you mark key claims directly in the margin.',
+        'yellow',
+        'Core thesis — revisit before weekly Obsidian review.'
+      );
+    })();
+  </script>
+</body>
+</html>
