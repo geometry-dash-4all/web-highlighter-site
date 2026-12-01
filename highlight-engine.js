@@ -697,17 +697,36 @@
     return { pages: merged, addedCount: added };
   }
 
-  function buildCitationMarkdown(highlight, pageTitle, pageUrl) {
-    var quote = (highlight && highlight.selector && highlight.selector.exact) || (highlight && highlight.text) || '';
-    var title = pageTitle || getHostFromUrl(pageUrl) || 'Web Source';
-    var lines = [formatBlockquote(quote)];
+  function formatCitationDate(isoString) {
+    var d = isoString ? new Date(isoString) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  }
+
+  function buildCitationBlock(highlight, pageTitle, pageUrl) {
+    var rawQuote = (highlight && highlight.selector && highlight.selector.exact) || (highlight && highlight.text) || '';
+    var cleanQuote = String(rawQuote || '').trim().replace(/\r?\n+/g, ' ');
+    var colorId = normalizeColor(highlight && highlight.color);
+    var colorMeta = HIGHLIGHT_COLORS[colorId];
+    var title = String(pageTitle || getHostFromUrl(pageUrl) || 'Web Source').trim();
+    var dateStr = formatCitationDate((highlight && (highlight.updatedAt || highlight.createdAt)) || '');
+    var sourceLine = pageUrl
+      ? '— [' + title + '](' + pageUrl + ') · Highlighted ' + dateStr
+      : '— ' + title + ' · Highlighted ' + dateStr;
+    var lines = [
+      '> "' + cleanQuote + '"',
+      sourceLine,
+      'Tag: ' + colorMeta.emoji + ' ' + colorMeta.label + ' (#' + colorId + ')',
+    ];
     if (highlight && highlight.note && highlight.note.trim()) {
-      lines.push('  - **Note:** ' + highlight.note.trim());
-    }
-    if (pageUrl) {
-      lines.push('— [' + title + '](' + pageUrl + ')');
+      lines.push('Note: ' + highlight.note.trim().replace(/\r?\n+/g, ' '));
     }
     return lines.join('\n');
+  }
+
+  function buildCitationMarkdown(highlight, pageTitle, pageUrl) {
+    return buildCitationBlock(highlight, pageTitle, pageUrl);
   }
 
   var api = {
@@ -731,6 +750,8 @@
     serializeAllToMarkdown: serializeAllToMarkdown,
     exportLibraryJson: exportLibraryJson,
     parseImportedLibraryJson: parseImportedLibraryJson,
+    formatCitationDate: formatCitationDate,
+    buildCitationBlock: buildCitationBlock,
     buildCitationMarkdown: buildCitationMarkdown,
   };
 
