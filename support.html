@@ -57,7 +57,108 @@
 
       <h2>Contact Support</h2>
       <p>Need help or want to suggest an export template? Open an issue on our official support tracker:<br />
-      <a href="https://github.com/geometry-dash-4all/web-highlighter-site/issues/new" rel="noopener">Submit a Support Issue on GitHub →</a></p>
+      <!-- geekrew-support-form-start -->
+<div id="gkSupportBox" class="gk-sup-box">
+  <style>
+    .gk-sup-box { margin-top: 14px; padding: 18px; border-radius: 12px; border: 1px solid rgba(128,128,128,0.28); background: rgba(128,128,128,0.06); }
+    .gk-sup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .gk-sup-grid { grid-template-columns: 1fr; } }
+    .gk-lbl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+    .gk-inp { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.35); background: canvas; color: canvastext; font: inherit; font-size: 14px; box-sizing: border-box; }
+    .gk-inp:focus { outline: 2px solid #2563EB; outline-offset: 1px; }
+    .gk-row { margin-top: 12px; }
+    .gk-btn { margin-top: 14px; padding: 10px 18px; border: none; border-radius: 9px; background: #1D4ED8; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .gk-btn:disabled { opacity: 0.65; cursor: wait; }
+    .gk-msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; display: none; }
+    .gk-msg.ok { display: block; background: rgba(16,185,129,0.14); color: #047857; border: 1px solid rgba(16,185,129,0.4); }
+    .gk-msg.err { display: block; background: rgba(239,68,68,0.12); color: #B91C1C; border: 1px solid rgba(239,68,68,0.35); }
+    @media (prefers-color-scheme: dark) {
+      .gk-msg.ok { color: #34D399; }
+      .gk-msg.err { color: #FCA5A5; }
+    }
+  </style>
+  <form id="gkSupportForm">
+    <input type="hidden" id="gkExt" value="Web Highlighter: Notes &amp; MD" />
+    <div class="gk-sup-grid" style="margin-top: 0;">
+      <label class="gk-lbl">Your Email (for reply)
+        <input id="gkEmail" type="email" class="gk-inp" required placeholder="you@example.com" />
+      </label>
+      <label class="gk-lbl">Your Name (optional)
+        <input id="gkName" type="text" class="gk-inp" placeholder="Alex" maxlength="100" />
+      </label>
+    </div>
+    <div class="gk-sup-grid gk-row">
+      <label class="gk-lbl">Device &amp; Browser
+        <select id="gkDevice" class="gk-inp">
+          <option value="macOS Safari">macOS Safari</option>
+          <option value="iPhone Safari">iPhone Safari</option>
+          <option value="iPad Safari">iPad Safari</option>
+        </select>
+      </label>
+      <label class="gk-lbl">Topic
+        <select id="gkTopic" class="gk-inp">
+          <option value="Setup Help">Setup &amp; Permissions Help</option>
+          <option value="Bug Report">Report a Bug</option>
+          <option value="Site Compatibility">Report Website Compatibility</option>
+          <option value="Feature Request">Feature Request</option>
+        </select>
+      </label>
+    </div>
+    <div class="gk-row">
+      <label class="gk-lbl">Message
+        <textarea id="gkMessage" class="gk-inp" rows="4" required minlength="8" placeholder="Describe your question, Safari version, or website URL..."></textarea>
+      </label>
+    </div>
+    <input type="text" id="gkWebsite" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+    <button type="submit" id="gkSubmitBtn" class="gk-btn">Send Support Request</button>
+    <div id="gkStatus" class="gk-msg" role="status"></div>
+  </form>
+  <script>
+    (function () {
+      const form = document.getElementById('gkSupportForm');
+      const statusEl = document.getElementById('gkStatus');
+      const btn = document.getElementById('gkSubmitBtn');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        statusEl.className = 'gk-msg';
+        statusEl.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        try {
+          const res = await fetch('https://extensions.geekrew.com/api/support', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              extension: document.getElementById('gkExt').value,
+              email: document.getElementById('gkEmail').value,
+              name: document.getElementById('gkName').value,
+              device: document.getElementById('gkDevice').value,
+              topic: document.getElementById('gkTopic').value,
+              message: document.getElementById('gkMessage').value,
+              website: document.getElementById('gkWebsite').value,
+              pageUrl: window.location.href
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error((data && data.error) || 'Could not send message.');
+          }
+          statusEl.className = 'gk-msg ok';
+          statusEl.textContent = 'Ticket ' + data.ticketId + ' received! We will reply to ' + document.getElementById('gkEmail').value + '.';
+          form.reset();
+        } catch (err) {
+          statusEl.className = 'gk-msg err';
+          statusEl.textContent = (err && err.message) || 'Network error while sending ticket.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Support Request';
+        }
+      });
+    })();
+  </script>
+</div>
+<!-- geekrew-support-form-end -->
     </div>
   </main>
 
@@ -66,7 +167,7 @@
       <div>
         <a href="index.html">Home</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="https://github.com/geometry-dash-4all/web-highlighter-site/issues/new" rel="noopener">Support Tracker</a>
+        <a href="support.html">Support</a>
       </div>
       <div>© 2026 Web Highlighter: Notes &amp; MD.</div>
     </footer>
