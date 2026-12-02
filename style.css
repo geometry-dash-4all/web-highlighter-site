@@ -643,3 +643,16 @@ footer.site a:hover { color: var(--accent); }
 @media (max-width: 860px) {
   .hero, .secondary-shots { grid-template-columns: 1fr; }
 }
+
+/* Comfortable Touch Targets on Mobile Viewports */
+@media (max-width: 768px) {
+  .chip-btn, .preset-pill, .preset-btn, .mode-pill, .mini-btn, .btn.sm {
+    min-height: 36px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .demo-dot {
+    width: 30px;
+    height: 30px;
+  }
+}
