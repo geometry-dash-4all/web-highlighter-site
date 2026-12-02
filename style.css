@@ -656,3 +656,8 @@ footer.site a:hover { color: var(--accent); }
     height: 30px;
   }
 }
+
+/* Rendering Performance & Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
